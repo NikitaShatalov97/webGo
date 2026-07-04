@@ -35,7 +35,7 @@ func main() {
 		logger: logger,
 	}
 
-	mux := http.NewServeMux()
+	mux := app.routes()
 	mux.HandleFunc("/v1/healthcheck", app.healthcheckHandler)
 
 	srv := &http.Server{
