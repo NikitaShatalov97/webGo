@@ -1,6 +1,7 @@
 package main
 
 import (
+	"database/sql"
 	"flag"
 	"fmt"
 	"log"
@@ -21,6 +22,10 @@ type application struct {
 	logger *log.Logger
 }
 
+type DB struct {
+	db *sql.DB
+}
+
 func main() {
 	var cfg config
 
@@ -36,7 +41,6 @@ func main() {
 	}
 
 	mux := app.routes()
-	mux.HandleFunc("/v1/healthcheck", app.healthcheckHandler)
 
 	srv := &http.Server{
 		Addr:         fmt.Sprintf(":%d", cfg.port),

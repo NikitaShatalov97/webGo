@@ -10,7 +10,6 @@ func (app *application) createBookHandler(wr http.ResponseWriter, r *http.Reques
 }
 
 func (app *application) showBookHandler(wr http.ResponseWriter, r *http.Request) {
-
 	id, err := app.readId(r)
 	if err != nil {
 		http.NotFound(wr, r)
